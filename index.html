@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EchoMusic">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>EchoMusic</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101014;--panel:#1b1b22;--muted:#a4a4b0;--accent:#a78bfa;--white:#f7f5ff}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#211b34 0,#101014 290px);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    header{padding:calc(18px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:25px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--accent)}
+    .avatar{width:38px;height:38px;border-radius:50%;background:#332b4c;display:grid;place-items:center}
+    main{padding:8px 18px 150px;max-width:680px;margin:auto}
+    h1{font-size:29px;letter-spacing:-1px;margin:18px 0 5px} .sub{color:var(--muted);margin:0 0 22px}
+    .search{display:flex;gap:8px;background:#24232d;border:1px solid #393644;border-radius:15px;padding:8px;margin:18px 0 25px}
+    input{min-width:0;flex:1;background:transparent;border:0;color:white;font-size:16px;padding:8px;outline:none}
+    button{border:0;border-radius:12px;background:var(--accent);color:#171321;font-weight:750;padding:11px 15px;font-size:14px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}.section-head h2{font-size:19px;margin:0}.hint{color:var(--muted);font-size:12px}
+    .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .tile{background:linear-gradient(135deg,#3b3155,#25232e);border-radius:16px;padding:17px;min-height:90px;display:flex;flex-direction:column;justify-content:space-between}
+    .tile b{font-size:15px}.tile small{color:#d0c9df}
+    .row{display:flex;align-items:center;gap:12px;background:var(--panel);padding:10px;border-radius:14px;margin:9px 0}
+    .cover{width:49px;height:49px;border-radius:11px;background:linear-gradient(135deg,#7657ad,#27223b);display:grid;place-items:center;font-size:22px;flex-shrink:0}
+    .meta{flex:1;min-width:0}.meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta small{color:var(--muted)}
+    .ghost{background:#302b3d;color:#e8ddff;padding:9px 12px}
+    .nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#15151beF;border-top:1px solid #302d39;display:flex;justify-content:space-around;z-index:5}
+    .nav button{background:transparent;color:#aaa5b7;padding:8px 13px;font-weight:600}.nav button.active{color:var(--accent)}
+    .player{position:fixed;bottom:74px;left:10px;right:10px;max-width:660px;margin:auto;background:#292435;border:1px solid #49405b;border-radius:15px;padding:10px 13px;display:flex;align-items:center;gap:10px;z-index:4}
+    .player .meta small{font-size:11px}.play{border-radius:50%;width:38px;height:38px;padding:0}
+    .page{display:none}.page.active{display:block}
+    .empty{color:var(--muted);background:#1b1b22;padding:18px;border-radius:14px;line-height:1.5}
+    a{color:#d9caff}
+    @media(min-width:600px){main{padding-top:18px}.quick{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<header><div class="brand">Echo<span>Music</span></div><div class="avatar">♫</div></header>
+<main>
+  <section id="home" class="page active">
+    <h1>Ta musique, ton univers.</h1><p class="sub">Retrouve tes sons et lance l'écoute.</p>
+    <form class="search" id="searchForm"><input id="query" placeholder="Artiste, titre, album…" autocomplete="off"><button type="submit">Rechercher</button></form>
+    <div class="section-head"><h2>Explorer</h2><span class="hint">À découvrir</span></div>
+    <div class="quick">
+      <div class="tile"><span>🔥</span><b>Tendances</b><small>Les sons du moment</small></div>
+      <div class="tile"><span>🎧</span><b>Mix pour toi</b><small>À partir de tes envies</small></div>
+      <div class="tile"><span>🌙</span><b>Ambiance calme</b><small>Pour se détendre</small></div>
+      <div class="tile"><span>⚡</span><b>Découvertes</b><small>De nouveaux artistes</small></div>
+    </div>
+    <div class="section-head"><h2>Raccourcis</h2><span class="hint">Ta bibliothèque</span></div>
+    <div class="row"><div class="cover">♥</div><div class="meta"><b>Titres aimés</b><small id="favCount">0 titre</small></div><button class="ghost" onclick="showPage('library')">Ouvrir</button></div>
+  </section>
+  <section id="searchPage" class="page">
+    <h1>Recherche</h1><p class="sub">Cherche un titre sur YouTube Music.</p>
+    <form class="search" id="searchForm2"><input id="query2" placeholder="Que veux-tu écouter ?"><button type="submit">Go</button></form>
+    <div class="empty">Les résultats s'ouvriront dans YouTube Music ou dans ton navigateur. La lecture en streaming dépend du service externe.</div>
+  </section>
+  <section id="library" class="page">
+    <h1>Ta bibliothèque</h1><p class="sub">Tes favoris enregistrés sur cet appareil.</p>
+    <div id="favorites"><div class="empty">Tu n'as pas encore de favoris. Lance une recherche et ajoute tes titres ici.</div></div>
+  </section>
+</main>
+<div class="player"><div class="cover">♫</div><div class="meta"><b id="nowTitle">Prêt à écouter ?</b><small id="nowSub">Choisis un titre avec la recherche</small></div><button class="play" onclick="openCurrent()">▶</button></div>
+<nav class="nav">
+  <button class="active" data-page="home" onclick="showPage('home')">⌂<br><small>Accueil</small></button>
+  <button data-page="searchPage" onclick="showPage('searchPage')">⌕<br><small>Recherche</small></button>
+  <button data-page="library" onclick="showPage('library')">♡<br><small>Bibliothèque</small></button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let currentQuery='';
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+function search(q){q=q.trim();if(!q)return;currentQuery=q;$('nowTitle').textContent=q;$('nowSub').textContent='Recherche YouTube Music';const url='https://music.youtube.com/search?q='+encodeURIComponent(q);window.open(url,'_blank');}
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();search($('query').value)});
+$('searchForm2').addEventListener('submit',e=>{e.preventDefault();search($('query2').value)});
+function openCurrent(){if(currentQuery)search(currentQuery);else showPage('searchPage')}
+function getFavs(){try{return JSON.parse(localStorage.getItem('echo-favs')||'[]')}catch(e){return []}}
+function renderFavs(){const f=getFavs();$('favCount').textContent=f.length+' titre'+(f.length>1?'s':'');$('favorites').innerHTML=f.length?f.map((x,i)=>`<div class="row"><div class="cover">♫</div><div class="meta"><b>${escapeHtml(x)}</b><small>Favori</small></div><button class="ghost" onclick="search(${JSON.stringify(x).replace(/</g,'\\u003c')})">Écouter</button><button class="ghost" onclick="removeFav(${i})">×</button></div>`).join(''):'<div class="empty">Aucun favori pour le moment.</div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function removeFav(i){let f=getFavs();f.splice(i,1);localStorage.setItem('echo-favs',JSON.stringify(f));renderFavs()}
+window.addEventListener('load',()=>{renderFavs();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+</script>
+</body></html>
